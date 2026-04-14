@@ -3,15 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi IP Pública</title>
+    <title>Geolocalización de mi IP</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
     <div class="container">
-        <h1>Tu Dirección IP Pública es:</h1>
-        <p id="ip-display">Obteniendo IP...</p>
+        <h1>Datos de tu Conexión</h1>
+        
+        <div class="info-group">
+            <span class="label">IP Pública:</span>
+            <span id="ip-display" class="value">Cargando...</span>
+        </div>
+        
+        <div class="info-group">
+            <span class="label">País:</span>
+            <span id="continent-display" class="value">-</span>
+        </div>
+        
+        <div class="info-group">
+            <span class="label">Ciudad:</span>
+            <span id="city-display" class="value">-</span>
+        </div>
 
-        <button id="btn-recargar">Recargar IP</button>
+        <button id="btn-recargar">Obtener Datos</button>
     </div>
 
     <script src="assets/js/script.js"></script>
