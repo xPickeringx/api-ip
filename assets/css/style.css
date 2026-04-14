@@ -1,0 +1,65 @@
+/* Reseteo básico y fuente */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f3f4f6;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Tarjeta contenedora */
+.container {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+}
+
+h1 {
+    color: #374151;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Estilo para el texto de la IP */
+#ip-display {
+    color: #2563eb;
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin: 0 0 20px 0; /* Añadimos margen inferior para separar del botón */
+}
+
+/* Nuevos estilos para el botón */
+#btn-recargar {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+#btn-recargar:hover {
+    background-color: #1d4ed8; /* Un azul más oscuro al pasar el cursor */
+}
+
+#btn-recargar:active {
+    transform: scale(0.95); /* Efecto de "hundimiento" al hacer clic */
+}
+
+/* Estilo para cuando el botón está deshabilitado (mientras carga) */
+#btn-recargar:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+    transform: none;
+}
