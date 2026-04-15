@@ -3,31 +3,143 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Geolocalización de mi IP</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <title>GeoIP Pro Dashboard | Tu Conexión</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
 </head>
-<body>
-    <div class="container">
-        <h1>Datos de tu Conexión</h1>
-        
-        <div class="info-group">
-            <span class="label">IP Pública:</span>
-            <span id="ip-display" class="value">Cargando...</span>
-        </div>
-        
-        <div class="info-group">
-            <span class="label">País:</span>
-            <span id="continent-display" class="value">-</span>
-        </div>
-        
-        <div class="info-group">
-            <span class="label">Ciudad:</span>
-            <span id="city-display" class="value">-</span>
-        </div>
+<body class="d-flex flex-column min-vh-100 text-dark">
 
-        <button id="btn-recargar">Obtener Datos</button>
-    </div>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                <span class="fs-4">🌍</span>
+                <span class="fw-bold text-white">GeoIP <span class="fw-light text-info-custom">Pro</span></span>
+            </a>
+            <div class="d-flex align-items-center gap-3">
+                <span class="text-white-50 small d-none d-sm-inline" id="quick-ip">IP: Cargando...</span>
+                <button class="btn btn-info-custom btn-sm rounded-pill px-3" id="btn-refresh">
+                    <i class="bi bi-arrows-rotate me-1"></i> Actualizar
+                </button>
+            </div>
+        </div>
+    </nav>
 
-    <script src="assets/js/script.js"></script>
+    <main class="container my-5 flex-grow-1">
+        <div class="row justify-content-center">
+            <div class="col-xl-11 col-xxl-10">
+                
+                <div class="card shadow-xl border-0 rounded-5 overflow-hidden fade show" style="animation: fadeInUp 0.5s ease-out;">
+                    
+                    <div class="card-header-visual p-5 text-white position-relative">
+                        <div class="position-relative z-1 d-flex flex-column align-items-center text-center">
+                            <div class="d-flex align-items-center gap-3 mb-4 p-3 glass-container rounded-circle shadow">
+                                <img id="ui-flag" src="" alt="Bandera" class="rounded-circle shadow d-none" style="width: 70px; height: 70px; object-fit: cover; border: 4px solid white;">
+                                <span id="ui-emoji" class="display-3 d-none"></span>
+                            </div>
+                            
+                            <h1 id="ui-country" class="display-5 fw-bold mb-1 tracking-tight text-white">-</h1>
+                            <p id="ui-country-official" class="lead text-white-70 fw-light m-0">-</p>
+                            
+                            <div class="badge-glass px-4 py-2 mt-4 shadow" id="status-message">
+                                Consultando servidores...
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-body p-4 p-md-5 bg-white-pattern">
+                        <div class="row g-4 row-cols-1 row-cols-md-2 row-cols-lg-4">
+                            
+                            <div class="col">
+                                <div class="data-tile h-100 transition-all">
+                                    <div class="data-tile-header">
+                                        <i class="bi bi-globe-americas text-accent"></i> Continente
+                                    </div>
+                                    <div class="data-tile-value" id="ui-continent">-</div>
+                                </div>
+                            </div>
+
+                            <div class="col">
+                                <div class="data-tile h-100 transition-all">
+                                    <div class="data-tile-header">
+                                        <i class="bi bi-building-fill text-accent"></i> Capital
+                                    </div>
+                                    <div class="data-tile-value" id="ui-capital">-</div>
+                                </div>
+                            </div>
+
+                            <div class="col">
+                                <div class="data-tile h-100 transition-all">
+                                    <div class="data-tile-header">
+                                        <i class="bi bi-mailbox2 text-accent"></i> Cód. Postal
+                                    </div>
+                                    <div class="data-tile-value" id="ui-zip">-</div>
+                                </div>
+                            </div>
+
+                            <div class="col">
+                                <div class="data-tile h-100 transition-all">
+                                    <div class="data-tile-header">
+                                        <i class="bi bi-geo-alt text-accent"></i> Latitud
+                                    </div>
+                                    <div class="data-tile-value" id="ui-lat">-</div>
+                                </div>
+                            </div>
+
+                            <div class="col">
+                                <div class="data-tile h-100 transition-all">
+                                    <div class="data-tile-header">
+                                        <i class="bi bi-geo text-accent"></i> Longitud
+                                    </div>
+                                    <div class="data-tile-value" id="ui-lon">-</div>
+                                </div>
+                            </div>
+
+                            <div class="col">
+                                <div class="data-tile h-100 transition-all">
+                                    <div class="data-tile-header">
+                                        <i class="bi bi-cash-coin text-accent"></i> Moneda
+                                    </div>
+                                    <div class="data-tile-value-small text-dark" id="ui-currency-name">-</div>
+                                </div>
+                            </div>
+
+                            <div class="col">
+                                <div class="data-tile h-100 transition-all">
+                                    <div class="data-tile-header">
+                                        <i class="bi bi-currency-exchange text-accent"></i> Símbolo
+                                    </div>
+                                    <div class="display-6 fw-bold text-success-custom mt-auto" id="ui-currency-symbol">-</div>
+                                </div>
+                            </div>
+
+                            <div class="col">
+                                <div class="data-tile h-100 bg-light transition-all border-accent-soft">
+                                    <div class="data-tile-header">
+                                        <i class="bi bi-clock-fill text-primary-custom"></i> Hora Local
+                                    </div>
+                                    <div class="data-tile-value-small text-primary-custom fw-bold" id="ui-time">-</div>
+                                </div>
+                            </div>
+
+                        </div> </div> </div> </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white-50 text-center py-5 mt-auto border-top border-secondary-subtle">
+        <div class="container">
+            <p class="mb-2 text-white">Desarrollado con <i class="bi bi-heart-fill text-danger mx-1"></i> por <strong>Angello Pickering</strong></p>
+            <p class="small m-0 text-white-50">GeoIP Pro Dashboard &copy; 2026 | Datos por ipgeolocation.io</p>
+        </div>
+    </footer>
+
+    <script type="module" src="./assets/js/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
